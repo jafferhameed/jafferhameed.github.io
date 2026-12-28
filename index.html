@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@100..125,500..700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=16">
 </head>
 <body>
 
@@ -74,6 +74,7 @@
         <div class="hero-links fx fx-hero-links" aria-label="Portfolio links">
           <a href="https://github.com/jafferhameed" target="_blank" rel="noopener">GitHub ↗</a>
           <a href="https://jafferhameed.github.io/smart-campus-botany/" target="_blank" rel="noopener">Smart Campus ↗</a>
+          <a href="https://jafferhameed.github.io/ResQnow/" target="_blank" rel="noopener">ResQnow ↗</a>
         </div>
       </div>
     </div>
@@ -233,7 +234,7 @@
         <p class="p3-corner p3-corner--l">Turning <b>Ideas</b> into Solutions</p>
         <p class="p3-corner p3-corner--r">AI · ML · SOFTWARE</p>
 
-        <!-- About Me composition: oversized title, three doors, footer meta -->
+        <!-- About Me composition: oversized title, two doors, footer meta -->
         <div class="ab-comp">
           <span class="ab-title-mask">
             <h2 class="ab-title"><span class="ab-title-main">About</span><span class="ab-title-script">Me</span></h2>
@@ -267,20 +268,6 @@
                 </span>
               </button>
             </div>
-
-            <div class="ab-box-pos">
-              <button class="ab-box ab-box--think" type="button" data-ab="think" aria-expanded="false">
-                <span class="ab-box-in">
-                  <span class="ab-num">03</span>
-                  <span class="ab-kicker">( Approach )</span>
-                  <img class="ab-img" src="assets/work-rescueai.svg" alt="" loading="lazy" decoding="async">
-                  <span class="ab-box-title" data-slot="ab-think-title">How<br>I Think</span>
-                  <span class="ab-line"></span>
-                  <span class="ab-sub" data-slot="ab-think-sub">Idea &middot; Design &middot; Develop &middot; Deploy &middot; Impact</span>
-                  <span class="ab-arrow"><svg viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span>
-                </span>
-              </button>
-            </div>
           </div>
 
           <div class="ab-foot">
@@ -306,16 +293,6 @@
           </div>
 
           <!-- "What I Do" has no About card: it navigates to Section 4 — My Works -->
-
-          <div class="ab-view" data-ab="think">
-            <div class="ab-view-copy">
-              <p class="ab-eyebrow" data-slot="ab-think-eyebrow">03 &mdash; How I Think</p>
-              <h3 class="ab-head ab-head--quote">&ldquo;The grid system is an aid, not a guarantee.&rdquo;</h3>
-              <p class="ab-attr">&mdash; Josef M&uuml;ller-Brockmann</p>
-              <p class="ab-text" data-slot="ab-think-text">Idea &middot; Design &middot; Develop &middot; Deploy &middot; Impact.</p>
-            </div>
-            <div class="ab-view-media"><img src="assets/work-rescueai.svg" alt="AI & ML" loading="lazy" decoding="async"></div>
-          </div>
         </div>
       </div>
 
@@ -500,13 +477,24 @@
       </div>
     </div>
 
-    <!-- project detail shell (case studies plug in here later) -->
+    <!-- project detail shell (displays project overview, highlights & stack) -->
     <div class="wk-detail" role="region" aria-label="Project detail">
       <button class="wk-detail-close" type="button" aria-label="Back to works">
         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
       </button>
-      <figure class="wk-detail-media"><img alt="" decoding="async"></figure>
-      <p class="wk-detail-title"></p>
+      <div class="wk-detail-grid">
+        <figure class="wk-detail-media"><img alt="" decoding="async"></figure>
+        <div class="wk-detail-body">
+          <p class="wk-detail-eyebrow"></p>
+          <h3 class="wk-detail-name"></h3>
+          <p class="wk-detail-title"></p>
+          <p class="wk-detail-summary"></p>
+          <ul class="wk-detail-highlights"></ul>
+          <ul class="wk-detail-stack"></ul>
+          <p class="wk-detail-note"></p>
+          <div class="wk-detail-actions"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -570,7 +558,7 @@
   <!-- cinematic black flash between chapters -->
   <div class="flash" aria-hidden="true"></div>
 
-  <script src="content.js?v=14"></script>
-  <script src="script.js?v=14"></script>
+  <script src="content.js?v=16"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>

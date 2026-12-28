@@ -678,7 +678,14 @@
     const detail = wk.querySelector(".wk-detail");
     const detailClose = wk.querySelector(".wk-detail-close");
     const detailImg = wk.querySelector(".wk-detail-media img");
+    const detailEyebrow = wk.querySelector(".wk-detail-eyebrow");
+    const detailName = wk.querySelector(".wk-detail-name");
     const detailTitle = wk.querySelector(".wk-detail-title");
+    const detailSummary = wk.querySelector(".wk-detail-summary");
+    const detailHighlights = wk.querySelector(".wk-detail-highlights");
+    const detailStack = wk.querySelector(".wk-detail-stack");
+    const detailNote = wk.querySelector(".wk-detail-note");
+    const detailActions = wk.querySelector(".wk-detail-actions");
     const mainEl = document.querySelector("main");
 
     const projects = (heroContent.works.projects || []).filter((p) => !p.teaser);
@@ -823,16 +830,71 @@
     /* — project detail shell — */
     const openDetail = (data) => {
       if (!detail) return;
-      if (detailImg) { detailImg.src = data.img; detailImg.alt = data.name || data.title || ""; }
+      const hasInfo = Boolean(
+        data.summary ||
+        (Array.isArray(data.highlights) && data.highlights.length) ||
+        (Array.isArray(data.stack) && data.stack.length) ||
+        data.note
+      );
+      detail.classList.toggle("has-info", hasInfo);
+      if (data.accent) detail.style.setProperty("--wa", data.accent);
+      else detail.style.removeProperty("--wa");
+
+      if (detailImg) {
+        detailImg.src = data.img;
+        detailImg.alt = data.name || data.title || "";
+        if (data.w) detailImg.width = data.w;
+        if (data.h) detailImg.height = data.h;
+      }
+      if (detailEyebrow) {
+        const meta = [data.cat, data.year].filter(Boolean).join(" · ");
+        detailEyebrow.textContent = meta;
+        detailEyebrow.hidden = !meta || !hasInfo;
+      }
+      if (detailName) {
+        detailName.textContent = data.name || "";
+        detailName.hidden = !data.name || !hasInfo;
+      }
       if (detailTitle) detailTitle.textContent = data.title || data.name || "";
-      const existingLink = detail ? detail.querySelector(".wk-detail-link") : null;
-      if (existingLink) existingLink.remove();
-      if (detail && (data.url || data.status)) {
-        const link = document.createElement(data.url ? "a" : "span");
-        link.className = "wk-detail-link";
-        link.textContent = data.url ? "Visit live project →" : (data.status || "In development");
-        if (data.url) { link.href = data.url; link.target = "_blank"; link.rel = "noopener"; }
-        detail.append(link);
+      if (detailSummary) {
+        detailSummary.textContent = data.summary || "";
+        detailSummary.hidden = !data.summary;
+      }
+      if (detailHighlights) {
+        const items = Array.isArray(data.highlights) ? data.highlights : [];
+        detailHighlights.replaceChildren(
+          ...items.map((text) => {
+            const li = document.createElement("li");
+            li.textContent = text;
+            return li;
+          })
+        );
+        detailHighlights.hidden = items.length === 0;
+      }
+      if (detailStack) {
+        const tags = Array.isArray(data.stack) ? data.stack : [];
+        detailStack.replaceChildren(
+          ...tags.map((tag) => {
+            const li = document.createElement("li");
+            li.textContent = tag;
+            return li;
+          })
+        );
+        detailStack.hidden = tags.length === 0;
+      }
+      if (detailNote) {
+        detailNote.textContent = data.note || "";
+        detailNote.hidden = !data.note;
+      }
+      if (detailActions) {
+        detailActions.replaceChildren();
+        if (data.url || data.status) {
+          const link = document.createElement(data.url ? "a" : "span");
+          link.className = "wk-detail-link";
+          link.textContent = data.url ? "Visit live project →" : (data.status || "In development");
+          if (data.url) { link.href = data.url; link.target = "_blank"; link.rel = "noopener"; }
+          detailActions.append(link);
+        }
       }
       flashTo(() => detail.classList.add("is-open"), () => {
         if (detailClose) detailClose.focus({ preventScroll: true });

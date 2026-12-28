@@ -4,7 +4,7 @@ Personal portfolio website for Jaffer Hameed, AI & ML Engineer / Python Develope
 
 ## Projects
 - [Smart Campus Plant Information](https://jafferhameed.github.io/smart-campus-botany/)
-- ResQnow — Intelligent Real-Time Road Accident Detection & Multi-Party Emergency Dispatch System (In Development)
+- [ResQnow](https://jafferhameed.github.io/ResQnow/) — Intelligent Road Accident Detection & Smart Rescue System (React, Node.js, Socket.IO, scikit-learn, Leaflet)
 
 ## Tech
 HTML, CSS, JavaScript, Python, AI/ML, React, SQL, Git/GitHub, AWS

@@ -1,20 +1,84 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" role="img" aria-labelledby="title desc">
-<title id="title">ResQnow — Intelligent Emergency Response System</title>
-<desc id="desc">A connected emergency response illustration showing a route, response points and a medical heart symbol.</desc>
-<defs>
-  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-    <stop stop-color="#190805"/>
-    <stop offset="1" stop-color="#3b100b"/>
-  </linearGradient>
-</defs>
-<rect width="720" height="520" fill="url(#g)"/>
-<circle cx="575" cy="115" r="140" fill="#ff6b4a" opacity=".12"/>
-<path d="M95 365c70-100 130-145 220-155 100-12 180 15 305 125" fill="none" stroke="#ff6b4a" stroke-width="5" opacity=".55"/>
-<circle cx="140" cy="365" r="18" fill="#ff6b4a"/>
-<circle cx="360" cy="215" r="18" fill="#ffb08f"/>
-<circle cx="620" cy="335" r="18" fill="#ff6b4a"/>
-<path d="M350 170v90M315 215h70" stroke="#fff4ef" stroke-width="10" stroke-linecap="round"/>
-<path d="M360 170c-28-32-74-20-74 20 0 40 74 88 74 88s74-48 74-88c0-40-46-52-74-20Z" fill="#ff6b4a" opacity=".82"/>
-<text x="48" y="72" fill="#f8f3f1" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="5">RESQNOW</text>
-<text x="48" y="108" fill="#ffb08f" font-family="Arial,sans-serif" font-size="20" letter-spacing="3">INTELLIGENT RESCUE SYSTEM</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140705"/>
+      <stop offset="55%" stop-color="#280b08"/>
+      <stop offset="100%" stop-color="#3f110b"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff6b4a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ff6b4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff6b4a" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#ffb08f" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#ff6b4a" stop-opacity="0.85"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="720" height="520" fill="url(#bg)"/>
+  <circle cx="545" cy="145" r="190" fill="url(#glow)"/>
+  <circle cx="165" cy="390" r="140" fill="url(#glow)" opacity="0.45"/>
+
+  <!-- Subtle telemetry grid -->
+  <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 160h720M0 240h720M0 320h720M0 400h720"/>
+    <path d="M120 0v520M240 0v520M360 0v520M480 0v520M600 0v520"/>
+  </g>
+
+  <!-- Radar rings around crash point -->
+  <g fill="none" stroke="#ff6b4a">
+    <circle cx="360" cy="255" r="108" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 8"/>
+    <circle cx="360" cy="255" r="72" stroke-opacity="0.28" stroke-width="1.5"/>
+    <circle cx="360" cy="255" r="44" stroke-opacity="0.42" stroke-width="2"/>
+  </g>
+
+  <!-- Dispatch route connecting Driver -> Incident -> Ambulance / Hospital -->
+  <path d="M96 362 C 175 270, 240 242, 360 255 C 470 267, 540 225, 624 318"
+        fill="none" stroke="url(#route)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- EKG / impact pulse line across middle-bottom -->
+  <path d="M96 410 h152 l18 -24 l14 48 l20 -66 l16 62 l14 -20 h294"
+        fill="none" stroke="#ffb08f" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Nodes -->
+  <g>
+    <circle cx="96" cy="362" r="13" fill="#1b0907" stroke="#ff6b4a" stroke-width="3.5"/>
+    <circle cx="96" cy="362" r="5" fill="#ffb08f"/>
+    <text x="96" y="392" text-anchor="middle" fill="#f5e9e4" fill-opacity="0.72" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">DRIVER</text>
+  </g>
+
+  <g>
+    <circle cx="624" cy="318" r="13" fill="#1b0907" stroke="#ff6b4a" stroke-width="3.5"/>
+    <path d="M624 312v12M618 318h12" stroke="#fff4ef" stroke-width="2.6" stroke-linecap="round"/>
+    <text x="624" y="348" text-anchor="middle" fill="#f5e9e4" fill-opacity="0.72" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="1.8">ER / 108</text>
+  </g>
+
+  <!-- Central shield badge with emergency cross -->
+  <path d="M360 198 L404 216 V258 C404 288 384 309 360 321 C336 309 316 288 316 258 V216 Z"
+        fill="#ff6b4a" fill-opacity="0.92" stroke="#fff4ef" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M360 232 V284 M334 258 H386" stroke="#fff7f4" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Top-left title block -->
+  <text x="48" y="76" fill="#fff6f2" font-family="Arial,sans-serif" font-size="40" font-weight="800" letter-spacing="3">RESQNOW</text>
+  <text x="48" y="108" fill="#ffb08f" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="3.2">ROAD ACCIDENT DETECTION &amp; SMART RESCUE</text>
+
+  <!-- Top-right live pill -->
+  <rect x="522" y="48" width="150" height="32" rx="16" fill="#180806" fill-opacity="0.78" stroke="#ff6b4a" stroke-opacity="0.48"/>
+  <circle cx="542" cy="64" r="5" fill="#ff6b4a"/>
+  <text x="556" y="68" fill="#ffe9e1" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">AI SEVERITY</text>
+
+  <!-- Bottom severity legend -->
+  <g transform="translate(48,452)">
+    <circle cx="6" cy="0" r="4.5" fill="#63d471"/>
+    <text x="18" y="4" fill="#f5e9e4" fill-opacity="0.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">MINOR</text>
+
+    <circle cx="96" cy="0" r="4.5" fill="#f7b731"/>
+    <text x="108" y="4" fill="#f5e9e4" fill-opacity="0.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">MODERATE</text>
+
+    <circle cx="212" cy="0" r="4.5" fill="#ff5a43"/>
+    <text x="224" y="4" fill="#f5e9e4" fill-opacity="0.72" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.6">SEVERE</text>
+
+    <text x="624" y="4" text-anchor="end" fill="#ffb08f" fill-opacity="0.8" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.8">REACT · NODE · SOCKET.IO · ML</text>
+  </g>
 </svg>
