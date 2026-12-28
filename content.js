@@ -124,10 +124,10 @@ const heroContent = {
     eyebrow: "( 07 · Contact )",
     headline: ["Let’s build", "something useful."],
     line: "Open to AI/ML, Machine Learning, Data Science and Software Development internships.",
-    email: "ijafferhameed@gmail.com",
+    email: "jafferhameedx@gmail.com",
     emailLabel: "Say hello",
     phone: "+91 7019348542",
-    phoneLabel: "Call me",
+    phoneLabel: "contact me",
     columns: [
       {
         title: "Sections",
